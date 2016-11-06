@@ -130,5 +130,8 @@ plugins: [
     "build": "node_modules/.bin/webpack",
     "test": "echo \"Error: no test specified\" && exit 1"
   }
+1. Now use the npm commands to build and run the server as follows.
+`npm build`.
+`npm dev`
 ``` 
 
