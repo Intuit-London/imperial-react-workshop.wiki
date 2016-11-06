@@ -118,20 +118,20 @@ plugins: [
 }
 ```
 1. Rebuild the project using the commands below and check the results on the browser
-`./node_modules/webpack/bin/webpack.js` 
-`./node_modules/webpack-dev-server/bin/webpack-dev-server.js --content-base build/` 
+1.1. `./node_modules/webpack/bin/webpack.js` 
+1.1. `./node_modules/webpack-dev-server/bin/webpack-dev-server.js --content-base build/` 
 
 ***
 ## npm commands
 1. Open package.json and add the following entries in the `script` section
 ```json
 "scripts": {
-    "dev": "node_modules/.bin/webpack-dev-server --content-base build/" ,
     "build": "node_modules/.bin/webpack",
+    "start": "node_modules/.bin/webpack-dev-server --content-base build/" ,
     "test": "echo \"Error: no test specified\" && exit 1"
   }
 1. Now use the npm commands to build and run the server as follows.
-`npm build`.
-`npm dev`
+1.1 `npm build`.
+1.1 `npm start`
 ``` 
 
