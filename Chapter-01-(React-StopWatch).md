@@ -17,6 +17,13 @@
 <script src="../libs/react.js"></script>
 <script src="../libs/react-dom.js"></script>    
 ```
+1. Create a empty `div` with id as say `container`
+```html
+<h1>Chapter 01 - StopWatch using React</h1>
+<div id="container">
+
+</div>
+```
 1. Create React Component as follows
 ```javascript
       var ExampleApplication = React.createClass({
