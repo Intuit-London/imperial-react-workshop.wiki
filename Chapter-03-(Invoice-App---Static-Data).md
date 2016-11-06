@@ -55,6 +55,10 @@ module.exports = {
 ```
 ## Configure bootstrap css
 1. `npm install --save bootstrap@3`
+1. `npm install --save-dev css-loader`
+1. `npm install --save-dev style-loader`
+1. `npm install --save-dev file-loader`
+1. `npm install --save-dev url-loader`
 1. Add loaders in the `webpack.config.js` as follows
 ```javascript
          ....... 
