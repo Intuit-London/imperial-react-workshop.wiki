@@ -1,5 +1,16 @@
 ### React Class and render it into UI 
 1. Create empty Index.html.
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Chapter 01</title>
+  </head>
+  <body>
+  </body>
+</head>
+```
 1. Download React and React-Dom libraries and add them to lib folder.
 1. Include the libs to the index.html.
 1. Create React Component as follows
