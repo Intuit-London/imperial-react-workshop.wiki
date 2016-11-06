@@ -225,3 +225,14 @@ class InvoiceApp extends Component {
 
 export default InvoiceApp;
 ```
+1. Create `index.js` under `src` folder to render the `InvoiceApp` on document
+```javascript
+import React from 'react';
+import ReactDOM from 'react-dom';
+import InvoiceApp from '../app/InvoiceApp';
+var InvoiceAppFactory = React.createFactory(InvoiceApp);
+
+ReactDOM.render(
+  InvoiceAppFactory({}),document.getElementById('root')
+);
+``` 
