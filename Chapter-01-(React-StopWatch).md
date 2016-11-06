@@ -54,3 +54,11 @@
 
 ***
 ### Using JSX
+1. Let's add in-browser babel transformer by adding a script tag
+```javascript 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.8.24/browser.min.js"></script>
+```
+1. Edit the React class `ExampleApplication` to return the following instead of `React.DOM.p(null, message);`.
+```html
+return (<div>{message}</div>);
+``` 
