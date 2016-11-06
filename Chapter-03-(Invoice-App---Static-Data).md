@@ -1,1 +1,55 @@
-<WIP>
+## Initial SetUp.
+1. Create a new folder say `chapter03`.
+1. `npm init`.
+1. `npm install --save react react-dom`
+1. `npm install --save-dev babel-preset-react babel-loader babel-core`
+1. `npm install --save-dev babel-preset-es2015`
+1. `npm install --save-dev webpack`
+1. `npm install --save-dev webpack-dev-server`
+1. `npm install --save-dev html-webpack-plugin`
+1. `npm install --save-dev html-loader`
+1. Create `webpack.config.js` under the folder `chapter03`as follows
+```javascript
+var webpack = require('webpack');
+var path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+var BUILD_DIR = path.resolve(__dirname, 'build');
+var APP_DIR = path.resolve(__dirname, 'src');
+
+module.exports = {
+     entry: APP_DIR + '/index.js',
+     output: {
+         path: BUILD_DIR,
+         filename: 'app.bundle.js',
+     },
+     debug: true,
+     devtool: 'source-map',
+     module: {
+         loaders: [{
+             test: /\.js$/,
+             exclude: /node_modules/,
+             loader: 'babel-loader'
+           },{
+            test: /\.html$/,
+            loader: 'html'
+          }
+         ]
+     },
+     plugins: [
+        new HtmlWebpackPlugin({
+          title: 'Chapter04',
+          template: 'src/index.html'
+        })
+    ]
+ };
+```
+1. Create a file `.babelrc` under the folder `chapter03` with following contents
+```
+{
+  "presets": [
+    "react",
+    "es2015"
+  ]
+}
+```
