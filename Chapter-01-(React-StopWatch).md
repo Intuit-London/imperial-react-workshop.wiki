@@ -1,4 +1,4 @@
-### React Class and render it into UI 
+## React Class and render it into UI 
 1. Create empty Index.html in a folder say `chapter01`.
 ```html
 <!DOCTYPE html>
@@ -53,7 +53,7 @@
 1. Open the link `http://localhost:8080/index.html` in say Chrome browser.
 
 ***
-### Using JSX
+## Using JSX
 1. Let's add in-browser babel transformer by adding a script tag
 ```javascript 
 <script src="https://npmcdn.com/babel-transform-in-browser@6.4.6/dist/btib.min.js"></script> 
@@ -62,3 +62,6 @@
 ```html
 return (<div>{message}</div>);
 ``` 
+
+***
+
