@@ -88,18 +88,6 @@ module.exports = {
   </body>
 </html>
 ```
-1. Create `index.js` under `src` folder
-```javascript
-import React from 'react';
-import ReactDOM from 'react-dom';
-import InvoiceApp from '../app/InvoiceApp';
-//import './index.css';
-var InvoiceAppFactory = React.createFactory(InvoiceApp);
-
-ReactDOM.render(
-  InvoiceAppFactory({}),document.getElementById('root')
-);
-```
 1. Create React Component `AppHeader.js` under `src/components` folder.
 ```javascript
 import React, { Component } from 'react';
@@ -237,7 +225,33 @@ ReactDOM.render(
   InvoiceAppFactory({}),document.getElementById('root')
 );
 ``` 
+## Run the project
+1. Add the following commands to the `package.json` file
+```json
+...........
+"scripts": {
+    "dev": "node_modules/.bin/webpack-dev-server --content-base build/ --port 8000",
+    "build": "node_modules/.bin/webpack",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+..........
+``` 
 ## Enhance InvoiceSummary
-WIP
+1. Enhance Invoice Summary Component to show a Graph.
+```javascript
+return (
+        <div className="progress" id="summary" style={{height: 40 +'px'}}>
+          <div className="progress-bar progress-bar-success summaryLabel" style={{width: 15 + '%', paddingTop: 10 + 'px'}}>
+            15 Invoices Paid
+          </div>
+          <div className="progress-bar progress-bar-warning progress-bar summaryLabel" style={{width: 65 + '%', paddingTop: 10 + 'px'}}>
+            65 Open Invoices
+          </div>
+          <div className="progress-bar progress-bar-danger summaryLabel" style={{width: 20 + '%', paddingTop: 10 + 'px'}}>
+            20 OverDue invoices
+          </div>
+        </div>
+      );
+```
 ## Using State
 ## Using JsonLoader
