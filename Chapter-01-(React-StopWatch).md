@@ -11,7 +11,7 @@
   </body>
 </head>
 ```
-1. Download React and React-Dom libraries and add them to `lib` folder.
+1. Download [React](https://unpkg.com/react@15/dist/react.js) and [React-Dom](https://unpkg.com/react-dom@15/dist/react-dom.js) libraries and add them to `lib` folder.
 1. Include the libs to the index.html.
 ```html
 <script src="../libs/react.js"></script>
