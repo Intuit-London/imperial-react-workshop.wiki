@@ -328,6 +328,9 @@ export default InvoiceCreate;
 ```
 1. Enhance InvoiceApp to have a `state` by modifying `constructor` and `render` function. 
 ```javascript
+import InvoiceCreate from '../components/InvoiceCreate';
+```
+```javascript
  constructor(props) {
     super(props);
     this.state = {
