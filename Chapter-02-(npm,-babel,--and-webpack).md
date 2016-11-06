@@ -54,6 +54,26 @@ setInterval(function() {
   </body>
 </html>
 ```
-1.
+
 1. Create `webpack.config.js`
+```javascript
+module.exports = {
+     entry: './src/index.js',
+     output: {
+         path: './build',
+         filename: 'app.bundle.js',
+     },
+     devServer: {
+        inline: true
+     },
+     module: {
+         loaders: [{
+             test: /\.js$/,
+             exclude: /node_modules/,
+             loader: 'babel-loader',
+             query:{ presets:["react"] }
+         }]
+     }
+ }
+```
 
