@@ -128,10 +128,58 @@ class InvoiceRow extends Component {
   render() {
 
       return (
-        <div> Invoice Rows </div>
+        <tr>
+          <td>{this.props.invoice.number}</td>
+          <td>{this.props.invoice.name}</td>
+          <td>{this.props.invoice.date}</td>
+          <td>{this.props.invoice.amount}</td>
+          <td>{this.props.invoice.balance}</td>
+        </tr>
       );
   }
 }
 
 export default InvoiceRow;
 ```
+1. Create React Component `InvoiceList.js` under `src/components` folder
+```javascript
+import React, { Component } from 'react';
+import InvoiceRow from './InvoiceRow';
+
+class InvoiceList extends Component {
+
+  render() {
+
+      var invoices = [
+        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"},
+        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"},
+        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"},
+        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"},
+        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"}
+
+      ], rows = [];
+
+      for (var i = 0; i < invoices.length; i++) {
+        rows.push(<InvoiceRow key={i} invoice={invoices[i]}/>);
+      }
+
+      return (
+        <table className="table table-hover">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Balance Due</th>
+            </tr>
+          </thead>
+          <tbody>{rows}</tbody>
+        </table>
+      );
+  }
+}
+
+export default InvoiceList;
+```
+
