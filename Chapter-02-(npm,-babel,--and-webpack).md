@@ -118,8 +118,8 @@ plugins: [
 }
 ```
 1. Rebuild the project using the commands below and check the results on the browser
-1.1 `./node_modules/webpack/bin/webpack.js` 
-1.1 `./node_modules/webpack-dev-server/bin/webpack-dev-server.js --content-base build/` 
+1. `./node_modules/webpack/bin/webpack.js` 
+1. `./node_modules/webpack-dev-server/bin/webpack-dev-server.js --content-base build/` 
 
 ***
 ## npm commands
@@ -132,7 +132,7 @@ plugins: [
   }
 ```
 1. Now use the npm commands to build and run the server as follows.
-1.1 `npm build`.
-1.1 `npm start`
+1. `npm build`.
+1. `npm start`
 ``` 
 
