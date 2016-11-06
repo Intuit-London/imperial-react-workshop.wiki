@@ -73,7 +73,8 @@ module.exports = {
           }
           ......
 ```
-##
+
+## Creating sub-components
 1. Add `index.html` file under `src` folder
 ```html
 <!DOCTYPE html>
