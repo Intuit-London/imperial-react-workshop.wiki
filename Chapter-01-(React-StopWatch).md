@@ -35,9 +35,6 @@ var ExampleApplication = React.createClass({
         );
       }, 100);
 ```
-1. Links
-https://facebook.github.io/react/docs/top-level-api.html#reactdom.render
-https://facebook.github.io/react/docs/top-level-api.html#react.createfactory
 
 ***
 ### Use JSX
