@@ -89,6 +89,8 @@ module.exports = {
 ## html-loader and html-webpack-plugin
 1. Install a html-webpack-plugin using `npm install --save-dev html-webpack-plugin` and update the `webpack.config.js` as follows after the `modules` section 
 ```javascript
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+...............
 plugins: [
         new HtmlWebpackPlugin({
           title: 'Chapter03',
