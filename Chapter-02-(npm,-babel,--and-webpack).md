@@ -80,8 +80,38 @@ module.exports = {
 1. Bundle the code using webpack (with React as a loader) to create a `app.bundle.js` file under build folder using the command `./node_modules/webpack/bin/webpack.js` 
 1. Start the webpack dev server using the command `./node_modules/webpack-dev-server/bin/webpack-dev-server.js --content-base build/`
 1. Goto `http://localhost:8080/`
-1. Add the app.bundle.js in the index.html
+1. Add the app.bundle.js in the index.html and refresh the browser.
 ```javascript
 <script src="./app.bundle.js"></script>
 ```
+## html-loader and html-webpack-plugin
+1. Install a html-webpack-plugin using `npm install --save-dev html-webpack-plugin` and as follows after the `modules` section 
+```javascript
+plugins: [
+        new HtmlWebpackPlugin({
+          title: 'Chapter03',
+          template: 'src/index.html'
+        })
+    ]
+```
+1. Add empty `index.html` file under the src folder
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Chapter 03</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
 
+```
+1. Install a `npm install --save-dev html-loader` and update the webpack.config.js as follows in the `loaders` section
+```javascript
+{
+  test: /\.html$/,
+  loader: 'html'
+}
+```
