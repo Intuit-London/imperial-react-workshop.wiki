@@ -50,5 +50,7 @@
    (accept all defaults)
 1. Lets install a node http-server using the command `npm install --save http-server`.
 1. Start node http-server using the command `node node_modules/http-server/bin/http-server`.
+1. Open the link `http://localhost:8080/index.html` in say Chrome browser.
+
 ***
 ### Using JSX
