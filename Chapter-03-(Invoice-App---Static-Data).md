@@ -119,10 +119,10 @@ class InvoiceRow extends Component {
       return (
         <tr>
           <td>{this.props.invoice.number}</td>
-          <td>{this.props.invoice.name}</td>
-          <td>{this.props.invoice.date}</td>
-          <td>{this.props.invoice.amount}</td>
-          <td>{this.props.invoice.balance}</td>
+          <td>{this.props.invoice.customer.businessName}</td>
+          <td>{this.props.invoice.creationDate}</td>
+          <td>{this.props.invoice.totalAmount}</td>
+          <td>{this.props.invoice.paid ? "Yes" : "No"}</td>
         </tr>
       );
   }
@@ -140,11 +140,13 @@ class InvoiceList extends Component {
   render() {
 
       var invoices = [
-        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"},
-        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"},
-        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"},
-        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"},
-        {"number": "1", "name": "Manish", "date": "20/06/2016", "amount": "£345", "balance": "45"}
+            {"number": "1", "customer": {"businessName": "Manish"}, "creationDate": "20/06/2016", "totalAmount": "£345", "paid": true},
+    {"number": "2", "customer": {"businessName": "Manish"}, "creationDate": "10/12/2016", "totalAmount": "£35", "paid": true},
+    {"number": "3", "customer": {"businessName": "Manish"}, "creationDate": "23/05/2016", "totalAmount": "£34", "paid": false},
+    {"number": "4", "customer": {"businessName": "Manish"}, "creationDate": "10/06/2016", "totalAmount": "£90", "paid": false},
+    {"number": "5", "customer": {"businessName": "Manish"}, "creationDate": "09/08/2016", "totalAmount": "£12", "paid": true},
+    {"number": "6", "customer": {"businessName": "Manish"}, "creationDate": "01/06/2016", "totalAmount": "£34", "paid": true},
+    {"number": "7", "customer": {"businessName": "Manish"}, "creationDate": "24/11/2015", "totalAmount": "£98", "paid": false}
 
       ], rows = [];
 
@@ -356,7 +358,7 @@ return (
         <div>
             <AppHeader createInvoice = {this.setCreateInvoice.bind(this)} listInvoice = {this.setListInvoice.bind(this)}/>
             <InvoiceSummary user={this.props.user}/>
-            {this.state.isCreateInvoice ? <InvoiceCreate/> : <InvoiceList invoices={this.props.user.invoices}/> }
+            {this.state.isCreateInvoice ? <InvoiceCreate/> : <InvoiceList/> }
         </div>
       );
 ```
@@ -371,3 +373,42 @@ return (
         </nav>
 ```
 ## Using JsonLoader
+1. Create invoices.json under `/src/data` as follows
+```json
+    {"number": "1", "customer": {"businessName": "Manish"}, "creationDate": "20/06/2016", "totalAmount": "£345", "paid": true},
+    {"number": "2", "customer": {"businessName": "Manish"}, "creationDate": "10/12/2016", "totalAmount": "£35", "paid": true},
+    {"number": "3", "customer": {"businessName": "Manish"}, "creationDate": "23/05/2016", "totalAmount": "£34", "paid": false},
+    {"number": "4", "customer": {"businessName": "Manish"}, "creationDate": "10/06/2016", "totalAmount": "£90", "paid": false},
+    {"number": "5", "customer": {"businessName": "Manish"}, "creationDate": "09/08/2016", "totalAmount": "£12", "paid": true},
+    {"number": "6", "customer": {"businessName": "Manish"}, "creationDate": "01/06/2016", "totalAmount": "£34", "paid": true},
+    {"number": "7", "customer": {"businessName": "Manish"}, "creationDate": "24/11/2015", "totalAmount": "£98", "paid": false}
+```
+1. Lets install json-loader using the command `npm install --save-dev json-loader`
+1. Lets configure webpack to bundle the json into `app.bundle.js`
+```json
+          {
+             test: /\.json$/,
+             exclude: /node_modules/,
+             loader: 'json-loader'
+          }
+```
+1. Lets enhance `index.js` to consume the data from data file and pass it down to components
+```javascript
+import invoiceList from './data/invoiceList';
+```
+```javascript
+var invoices = invoiceList;
+
+ReactDOM.render(
+  InvoiceAppFactory(invoices),document.getElementById('root')
+);
+```
+```html
+..........
+<div>
+            <AppHeader createInvoice = {this.setCreateInvoice.bind(this)} listInvoice = {this.setListInvoice.bind(this)}/>
+            <InvoiceSummary user={this.props.user}/>
+            {this.state.isCreateInvoice ? <InvoiceCreate/> : <InvoiceList invoices={this.props.invoices}/> }
+        </div>
+.........
+```
