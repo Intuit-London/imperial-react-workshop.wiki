@@ -46,6 +46,9 @@
         );
       }, 100);
 ```
-
+1. Lets initialize this project with npm to help us install a `node` server. Run the command `npm init` in terminal for `chapter01`
+   (accept all defaults)
+1. Lets install a node http-server using the command `npm install --save http-server`.
+1. Start node http-server using the command `node node_modules/http-server/bin/http-server`.
 ***
 ### Using JSX
