@@ -226,7 +226,7 @@ ReactDOM.render(
 );
 ``` 
 ## Run the project
-1. Add the following commands to the `package.json` file
+1. Add the following commands to the `package.json` file and test in the browser `http://localhost:8000/index.html`
 ```json
 ...........
 "scripts": {
