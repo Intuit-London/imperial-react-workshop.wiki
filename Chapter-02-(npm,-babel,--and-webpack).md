@@ -87,7 +87,7 @@ module.exports = {
 ***
 
 ## html-loader and html-webpack-plugin
-1. Install a html-webpack-plugin using `npm install --save-dev html-webpack-plugin` and as follows after the `modules` section 
+1. Install a html-webpack-plugin using `npm install --save-dev html-webpack-plugin` and update the `webpack.config.js` as follows after the `modules` section 
 ```javascript
 plugins: [
         new HtmlWebpackPlugin({
