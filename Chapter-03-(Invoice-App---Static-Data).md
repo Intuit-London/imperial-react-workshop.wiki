@@ -199,7 +199,7 @@ class InvoiceSummary extends Component {
 
 export default InvoiceSummary;
 ```
-1. Create React Component `InvoiceApp.js` under `src/components` folder
+1. Create React Component `InvoiceApp.js` under `src/app` folder
 
 ```javascript
 import React, { Component } from 'react';
