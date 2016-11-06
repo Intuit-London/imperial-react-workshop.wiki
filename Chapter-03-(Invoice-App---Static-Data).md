@@ -237,3 +237,7 @@ ReactDOM.render(
   InvoiceAppFactory({}),document.getElementById('root')
 );
 ``` 
+## Enhance InvoiceSummary
+WIP
+## Using State
+## Using JsonLoader
