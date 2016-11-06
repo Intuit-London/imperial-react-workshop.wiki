@@ -41,7 +41,7 @@ setInterval(function() {
   );
 }, 100);
 ``` 
-1.Create empty index.html 
+1.Create empty index.html under `chapter03/build` folder
 ```html
 <!DOCTYPE html>
 <html>
