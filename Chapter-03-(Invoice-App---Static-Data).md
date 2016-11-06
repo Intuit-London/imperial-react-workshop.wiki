@@ -412,3 +412,9 @@ ReactDOM.render(
         </div>
 .........
 ```
+1. Change `InvoiceList` to use the props.
+```javascript
+ for (var i = 0; i < this.props.invoices.length; i++) {
+        rows.push(<InvoiceRow key={i} invoice={this.props.invoices[i]}/>);
+      }
+```
