@@ -162,7 +162,7 @@ class InvoiceList extends Component {
               <th>Name</th>
               <th>Date</th>
               <th>Amount</th>
-              <th>Balance Due</th>
+              <th>Paid</th>
             </tr>
           </thead>
           <tbody>{rows}</tbody>
