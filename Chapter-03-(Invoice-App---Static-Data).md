@@ -111,7 +111,6 @@ class AppHeader extends Component {
         <nav className="navbar navbar-inverse navbar-static-top">
           <div className="container-fluid">
             <a className="navbar-brand" href="#">Invoicing App</a>
-            <button type="button" className="btn btn-default navbar-btn pull-right">Sign In</button>
           </div>
         </nav>
       );
