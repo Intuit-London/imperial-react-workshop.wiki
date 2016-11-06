@@ -78,4 +78,9 @@ module.exports = {
 ```
 1. Bundle the code using webpack (with React as a loader) to create a `app.bundle.js` file under build folder using the command `./node_modules/webpack/bin/webpack.js` 
 1. Start the webpack dev server using the command `./node_modules/webpack-dev-server/bin/webpack-dev-server.js --content-base build/`
+1. Goto `http://localhost:8080/`
+1. Add the app.bundle.js in the index.html
+```javascript
+<script src="./app.bundle.js"></script>
+```
 
