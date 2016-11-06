@@ -117,6 +117,18 @@ plugins: [
   loader: 'html'
 }
 ```
+1. Rebuild the project using the commands below and check the results on the browser
+`./node_modules/webpack/bin/webpack.js` 
+`./node_modules/webpack-dev-server/bin/webpack-dev-server.js --content-base build/` 
 
 ***
+## npm commands
+1. Open package.json and add the following entries in the `script` section
+```json
+"scripts": {
+    "dev": "node_modules/.bin/webpack-dev-server --content-base build/" ,
+    "build": "node_modules/.bin/webpack",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+``` 
 
