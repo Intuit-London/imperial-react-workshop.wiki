@@ -76,4 +76,5 @@ module.exports = {
      }
  }
 ```
+1. Bundle the code using webpack (with React as a loader) to create a `app.bundle.js` file under build folder using the command `./node_modules/webpack/bin/webpack.js` 
 
