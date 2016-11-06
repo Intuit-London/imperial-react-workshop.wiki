@@ -4,4 +4,55 @@
 1. Lets install dev dependencies of babel by using the npm `npm install --save-dev babel-preset-react babel-loader babel-core`
 1. [Webpack](https://webpack.github.io/) is a module bundler, lets install that using npm `npm install --save-dev webpack`.
 1. [Webpack-dev-server](https://webpack.github.io/docs/webpack-dev-server.html) gives a node express server. Lets install that using `npm install --save-dev webpack-dev-server`.
+1. Create React class with the filename `App.js` under src folder.
+```javascript 
+import React, { Component } from 'react';
+class App extends Component {
+  render() {
+      var elapsed = Math.round(this.props.elapsed  / 100);
+      var seconds = elapsed / 10 + (elapsed % 10 ? '' : '.0' );
+      var message =
+        'React has been successfully running for ' + seconds + ' seconds.';
+
+      return (
+        <div>{message}</div>
+      );
+  }
+}
+export default App;
+```
+1. Use the above created React component and render it to a `root` node by creating a `index.js` file under src folder.
+```javascript
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App';
+//import './index.css';
+
+// https://facebook.github.io/react/docs/top-level-api.html#react.createfactory
+var AppFactory = React.createFactory(App);
+var start = new Date().getTime();
+
+setInterval(function() {
+  // https://facebook.github.io/react/docs/top-level-api.html#reactdom.render
+  ReactDOM.render(
+    AppFactory({elapsed: new Date().getTime() - start}),
+    document.getElementById('root')
+  );
+}, 100);
+``` 
+1.Create empty index.html 
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Chapter 03</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+```
+1.
+1. Create `webpack.config.js`
 
