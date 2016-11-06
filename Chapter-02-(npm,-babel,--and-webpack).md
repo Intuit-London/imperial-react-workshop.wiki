@@ -4,6 +4,7 @@
 1. Lets install dev dependencies of babel by using the npm `npm install --save-dev babel-preset-react babel-loader babel-core`
 1. [Webpack](https://webpack.github.io/) is a module bundler, lets install that using npm `npm install --save-dev webpack`.
 1. [Webpack-dev-server](https://webpack.github.io/docs/webpack-dev-server.html) gives a node express server. Lets install that using `npm install --save-dev webpack-dev-server`.
+1. Create `src` folder under `chapter02`.
 1. Create React class with the filename `App.js` under src folder.
 ```javascript 
 import React, { Component } from 'react';
