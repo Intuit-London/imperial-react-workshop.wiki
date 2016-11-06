@@ -15,7 +15,7 @@
 1. Include the libs to the index.html.
 1. Create React Component as follows
 ```javascript
-var ExampleApplication = React.createClass({
+      var ExampleApplication = React.createClass({
         render: function() {
           var elapsed = Math.round(this.props.elapsed  / 100);
           var seconds = elapsed / 10 + (elapsed % 10 ? '' : '.0' );
