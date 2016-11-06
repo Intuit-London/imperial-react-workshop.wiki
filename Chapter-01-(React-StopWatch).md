@@ -13,6 +13,10 @@
 ```
 1. Download React and React-Dom libraries and add them to `lib` folder.
 1. Include the libs to the index.html.
+```html
+<script src="../libs/react.js"></script>
+<script src="../libs/react-dom.js"></script>    
+```
 1. Create React Component as follows
 ```javascript
       var ExampleApplication = React.createClass({
