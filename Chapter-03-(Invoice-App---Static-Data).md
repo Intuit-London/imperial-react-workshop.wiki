@@ -199,3 +199,29 @@ class InvoiceSummary extends Component {
 
 export default InvoiceSummary;
 ```
+1. Create React Component `InvoiceApp.js` under `src/components` folder
+
+```javascript
+import React, { Component } from 'react';
+import AppHeader from "../components/AppHeader"
+import InvoiceList from '../components/InvoiceList';
+import InvoiceSummary from '../components/InvoiceSummary';
+import InvoiceCreate from '../components/InvoiceCreate';
+import 'bootstrap/dist/css/bootstrap.css';
+
+class InvoiceApp extends Component {
+
+  render() {
+
+      return (
+        <div>
+            <AppHeader/>
+            <InvoiceSummary/>
+            <InvoiceList/>
+        </div>
+      );
+  }
+}
+
+export default InvoiceApp;
+```
