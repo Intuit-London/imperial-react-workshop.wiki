@@ -1,5 +1,5 @@
 ## npm, webpack, babel
-1. `npm init` a empty folder say `chapter02`.
+1. `npm init` under a empty folder say `chapter02`.
 1. Install react and react-dom using npm command `npm install --save react react-dom`.
 1. Install dev dependencies of babel by using the npm `npm install --save-dev babel-preset-react babel-loader babel-core`
 1. Install dev dependencies of babel to use es2015 by using command `npm install --save-dev babel-preset-es2015`
