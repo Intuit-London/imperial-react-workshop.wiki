@@ -1,5 +1,5 @@
 ### React Class and render it into UI 
-1. Create empty Index.html.
+1. Create empty Index.html in a folder say `chapter01`.
 ```html
 <!DOCTYPE html>
 <html>
@@ -11,7 +11,7 @@
   </body>
 </head>
 ```
-1. Download React and React-Dom libraries and add them to lib folder.
+1. Download React and React-Dom libraries and add them to `lib` folder.
 1. Include the libs to the index.html.
 1. Create React Component as follows
 ```javascript
@@ -37,4 +37,4 @@
 ```
 
 ***
-### Use JSX
+### Using JSX
