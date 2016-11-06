@@ -182,4 +182,20 @@ class InvoiceList extends Component {
 
 export default InvoiceList;
 ```
+1. Create React Component `InvoiceSummary.js` under `src/components` folder
 
+```javascript
+import React, { Component } from 'react';
+
+class InvoiceSummary extends Component {
+
+  render() {
+
+      return (
+        <div>Invoice Summary</div>
+      );
+  }
+}
+
+export default InvoiceSummary;
+```
