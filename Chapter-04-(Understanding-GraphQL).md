@@ -3,8 +3,9 @@
 1. Run the command `./gradlew build && java -jar build/libs/invoice-grapqhl-1.0-SNAPSHOT.jar`
 1. Install Chrome browser extension `chromeiql` to execute graphql queries.
 1. Set endpoint as `http://localhost:8080/graphql`
+### Read Calls
 1. Execute following queries
-```json
+```javascript
 {
   users {
     id,
@@ -19,7 +20,7 @@
 }
 ```
 1. Making use of `fragments`
-```json
+```javascript
 {
   users {
     id,
@@ -37,4 +38,35 @@ fragment invoicedetails on Invoice {
   totalAmount
 }
 ```
-1. Mutations
+### Mutations
+1. Sample mutation to create a Invoice
+```javascript
+mutation InvoiceMutation {
+    createInvoice(input: {
+        clientMutationId: "client-mutation-1",
+        invoice: {
+            user: {
+                id: "L1VzZXI6dXNlci0x"
+            },
+            number: 1234,
+            customer: {
+                id: "customer-2",
+                businessName: "Juan"
+            },
+            creationDate: "25-06-2016",
+            paymentDate: "28-06-2016",
+            paid: true,
+            totalAmount: 100
+        }
+    }) {
+        clientMutationId
+        invoice {
+            user {
+                id
+            }
+            number
+            totalAmount
+        }
+    }
+}
+```
