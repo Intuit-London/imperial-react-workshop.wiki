@@ -73,3 +73,66 @@ module.exports = {
           }
           ......
 ```
+##
+1. Add `index.html` file under `src` folder
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Chapter 04</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+```
+1. Create `index.js` under `src` folder
+```javascript
+import React from 'react';
+import ReactDOM from 'react-dom';
+import InvoiceApp from '../app/InvoiceApp';
+//import './index.css';
+var InvoiceAppFactory = React.createFactory(InvoiceApp);
+
+ReactDOM.render(
+  InvoiceAppFactory({}),document.getElementById('root')
+);
+```
+1. Create React Component `AppHeader.js` under `src/components` folder.
+```javascript
+import React, { Component } from 'react';
+
+class AppHeader extends Component {
+
+  render() {
+
+      return (
+        <nav className="navbar navbar-inverse navbar-static-top">
+          <div className="container-fluid">
+            <a className="navbar-brand" href="#">Invoicing App</a>
+            <button type="button" className="btn btn-default navbar-btn pull-right">Sign In</button>
+          </div>
+        </nav>
+      );
+  }
+}
+
+export default AppHeader;
+```
+1. Create React Component `InvoiceRow.js` under `src/components` folder
+```javascript
+import React, { Component } from 'react';
+
+class InvoiceRow extends Component {
+
+  render() {
+
+      return (
+        <div> Invoice Rows </div>
+      );
+  }
+}
+
+export default InvoiceRow;
+```
