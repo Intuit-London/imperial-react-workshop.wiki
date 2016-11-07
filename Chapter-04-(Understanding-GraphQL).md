@@ -1,5 +1,5 @@
 ## Start GraphQL Server
-1. Clone the project from ``
+1. Clone the project from `https://github.com/Intuit-London/invoice-graphql.git`
 1. Run the command `./gradlew build && java -jar build/libs/invoice-grapqhl-1.0-SNAPSHOT.jar`
 1. Install Chrome browser extension `chromeiql` to execute graphql queries.
 1. Set endpoint as `http://localhost:8080/graphql`
