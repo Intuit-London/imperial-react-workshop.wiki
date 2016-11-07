@@ -29,6 +29,9 @@ module.exports = getbabelRelayPlugin(schema.data);
   "plugins":["transform-class-properties"]
 }
 ```
+
+## Configure InvoiceApp to use Relay
+
 1. Use `Relay.Renderer` to create our `InvoiceAppRenderer.js`
 ```javascript
 import React, {PropTypes} from "react";
@@ -86,3 +89,49 @@ export default class InvoiceRoute extends Relay.Route {
     };
 }
 ```
+
+### Convert existing React Components to Relay Components
+1. Enhance `InvocieRow` component as below 
+```javascript
+export default Relay.createContainer(InvoiceRow, {
+  fragments: {
+    invoice: () => Relay.QL`
+      fragment on Invoice {
+          id,
+          number,
+          creationDate,
+          paid,
+          totalAmount,
+          customer {
+            businessName
+          }
+      }`
+  }
+});
+```
+1. Enhance `InvoiceList` component as below
+```javascript
+export default Relay.createContainer(InvoiceList, {
+  fragments: {
+    invoices: () => Relay.QL`
+      fragment on Invoice @relay(plural: true) {
+          ${InvoiceRow.getFragment("invoice")}
+      }`
+  }
+});
+```
+1. Enhance `InvoiceApp` component as below 
+```javascript
+export default  Relay.createContainer(InvoiceApp, {
+  fragments: {
+    user: () => Relay.QL`
+      fragment on User {
+        firstName,
+        invoices {
+          ${InvoiceList.getFragment("invoices")}
+        }
+      }`
+  }
+});
+```
+
