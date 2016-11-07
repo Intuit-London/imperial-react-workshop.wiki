@@ -403,6 +403,7 @@ ReactDOM.render(
   InvoiceAppFactory(invoices),document.getElementById('root')
 );
 ```
+"Enhance `InvoiceApp.js` to pass the data into sub-components"
 ```html
 ..........
 <div>
