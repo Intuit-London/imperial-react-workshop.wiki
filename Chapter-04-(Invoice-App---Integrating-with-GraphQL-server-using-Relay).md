@@ -30,7 +30,52 @@ module.exports = getbabelRelayPlugin(schema.data);
 }
 ```
 
-## Configure InvoiceApp to use Relay
+## Convert existing React Components to Relay Components
+1. Enhance `InvocieRow` component as below 
+```javascript
+export default Relay.createContainer(InvoiceRow, {
+  fragments: {
+    invoice: () => Relay.QL`
+      fragment on Invoice {
+          id,
+          number,
+          creationDate,
+          paid,
+          totalAmount,
+          customer {
+            businessName
+          }
+      }`
+  }
+});
+```
+1. Enhance `InvoiceList` component as below
+```javascript
+export default Relay.createContainer(InvoiceList, {
+  fragments: {
+    invoices: () => Relay.QL`
+      fragment on Invoice @relay(plural: true) {
+          ${InvoiceRow.getFragment("invoice")}
+      }`
+  }
+});
+```
+1. Enhance `InvoiceApp` component as below 
+```javascript
+export default  Relay.createContainer(InvoiceApp, {
+  fragments: {
+    user: () => Relay.QL`
+      fragment on User {
+        firstName,
+        invoices {
+          ${InvoiceList.getFragment("invoices")}
+        }
+      }`
+  }
+});
+```
+
+## Create InvoiceAppRenderer using `Relay.Renderer`
 
 1. Use `Relay.Renderer` to create our `InvoiceAppRenderer.js`
 ```javascript
@@ -90,48 +135,12 @@ export default class InvoiceRoute extends Relay.Route {
 }
 ```
 
-### Convert existing React Components to Relay Components
-1. Enhance `InvocieRow` component as below 
-```javascript
-export default Relay.createContainer(InvoiceRow, {
-  fragments: {
-    invoice: () => Relay.QL`
-      fragment on Invoice {
-          id,
-          number,
-          creationDate,
-          paid,
-          totalAmount,
-          customer {
-            businessName
-          }
-      }`
-  }
-});
+## Use the new InvoiceAppRenderer in `index.js`
+1. Imports
+```javascript 
+import InvoiceAppRenderer from './app/InvoiceAppRenderer';
 ```
-1. Enhance `InvoiceList` component as below
-```javascript
-export default Relay.createContainer(InvoiceList, {
-  fragments: {
-    invoices: () => Relay.QL`
-      fragment on Invoice @relay(plural: true) {
-          ${InvoiceRow.getFragment("invoice")}
-      }`
-  }
-});
-```
-1. Enhance `InvoiceApp` component as below 
-```javascript
-export default  Relay.createContainer(InvoiceApp, {
-  fragments: {
-    user: () => Relay.QL`
-      fragment on User {
-        firstName,
-        invoices {
-          ${InvoiceList.getFragment("invoices")}
-        }
-      }`
-  }
-});
-```
+1. Remove dependency on the static json list
+
+ 
 
