@@ -42,13 +42,13 @@ setInterval(function() {
   );
 }, 100);
 ``` 
-1. Create empty index.html under `chapter03/build` folder
+1. Create empty index.html under `chapter02/build` folder
 ```html
 <!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
-    <title>Chapter 03</title>
+    <title>Chapter 02</title>
   </head>
   <body>
     <div id="root"></div>
@@ -58,6 +58,12 @@ setInterval(function() {
 
 1. Create `webpack.config.js`
 ```javascript
+var webpack = require('webpack');
+var path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+var BUILD_DIR = path.resolve(__dirname, 'build');
+var APP_DIR = path.resolve(__dirname, 'src');
 module.exports = {
      entry: './src/index.js',
      output: {
@@ -94,7 +100,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 .......
 plugins: [
         new HtmlWebpackPlugin({
-          title: 'Chapter03',
+          title: 'Chapter02',
           template: 'src/index.html'
         })
     ]
@@ -105,7 +111,7 @@ plugins: [
 <html>
   <head>
     <meta charset="utf-8">
-    <title>Chapter 03</title>
+    <title>Chapter 02</title>
   </head>
   <body>
     <div id="root"></div>
@@ -113,7 +119,7 @@ plugins: [
 </html>
 
 ```
-1. Install a `npm install --save-dev html-loader` and update the webpack.config.js as follows in the `loaders` section
+1. Install a `npm install --save-dev html-loader` and update the webpack.config.js by appending the following code to the `loaders` section
 ```javascript
 {
   test: /\.html$/,
