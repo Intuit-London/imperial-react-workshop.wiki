@@ -10,6 +10,7 @@
   <body>
   </body>
 </head>
+</html>
 ```
 1. Download [React](https://unpkg.com/react@15/dist/react.js) and [React-Dom](https://unpkg.com/react-dom@15/dist/react-dom.js) libraries and add them to `lib` folder.
 1. Include the libs to the index.html.
