@@ -140,7 +140,8 @@ export default class InvoiceRoute extends Relay.Route {
 ```javascript 
 import InvoiceAppRenderer from './app/InvoiceAppRenderer';
 ```
-1. Remove dependency on the static json list
+1. Remove dependency on the static json list.
+1. Refresh your browser (and ensure that the Graphql server is running at http://localhost:8080)
 
  
 
