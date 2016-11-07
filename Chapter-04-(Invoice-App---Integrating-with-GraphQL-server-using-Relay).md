@@ -70,3 +70,19 @@ class InvoiceAppRenderer extends React.Component {
 
 export default InvoiceAppRenderer;
 ```
+1. Create `InvoiceRoute.js` under `src/routes/`
+```javascript
+import Relay from "react-relay";
+
+export default class InvoiceRoute extends Relay.Route {
+
+    static routeName = "invoiceRoute";
+    static queries = {
+        user: () => Relay.QL `
+          query {
+            users (id: ["L1VzZXI6dXNlci0x"])
+          }
+        `
+    };
+}
+```
