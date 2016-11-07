@@ -423,3 +423,8 @@ ReactDOM.render(
         rows.push(<InvoiceRow key={i} invoice={this.props.invoices[i]}/>);
       }
 ```
+
+## Run the project
+npm install
+npm run dev
+Open url http://localhost:8000/index.html
