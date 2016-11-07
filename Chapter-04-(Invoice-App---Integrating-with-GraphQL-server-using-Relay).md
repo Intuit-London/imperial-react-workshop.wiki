@@ -1,5 +1,6 @@
 ## Pre-Req
 1. `https://github.com/Intuit-London/imperial-react-workshop/wiki/Chapter-03-(Invoice-App---Static-Data)`
+1. `https://github.com/Intuit-London/imperial-react-workshop/wiki/Chapter-04-(Understanding-GraphQL)`
 
 ## Installing Relay
 1. npm install --save-dev babel-relay-plugin
