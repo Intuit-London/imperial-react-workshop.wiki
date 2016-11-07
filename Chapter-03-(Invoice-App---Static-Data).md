@@ -425,6 +425,6 @@ ReactDOM.render(
 ```
 
 ## Run the project
-npm install
-npm run dev
-Open url http://localhost:8000/index.html
+1. npm install
+1. npm run dev
+1. Open url http://localhost:8000/index.html
