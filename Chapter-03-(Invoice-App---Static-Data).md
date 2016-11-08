@@ -8,7 +8,7 @@
 1. `npm install --save-dev webpack-dev-server`
 1. `npm install --save-dev html-webpack-plugin`
 1. `npm install --save-dev html-loader`
-1. Create `webpack.config.js` under the folder `chapter03`as follows
+1. Create `webpack.config.js` under the folder `chapter03` with the below contents
 ```javascript
 var webpack = require('webpack');
 var path = require('path');
@@ -44,7 +44,7 @@ module.exports = {
     ]
  };
 ```
-1. Create a file `.babelrc` under the folder `chapter03` with following contents
+1. Create a file `.babelrc` under the folder `chapter03` with the below contents
 ```
 {
   "presets": [
