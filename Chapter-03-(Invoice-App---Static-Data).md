@@ -412,15 +412,13 @@ ReactDOM.render(
 ```
 "Enhance `InvoiceApp.js` to pass the data into sub-components"
 ```html
-..........
 <div>
             <AppHeader createInvoice = {this.setCreateInvoice.bind(this)} listInvoice = {this.setListInvoice.bind(this)}/>
             <InvoiceSummary user={this.props.user}/>
             {this.state.isCreateInvoice ? <InvoiceCreate/> : <InvoiceList invoices={this.props.invoices}/> }
         </div>
-.........
 ```
-1. Change `InvoiceList` to use the props.
+1. Change `InvoiceList.js` to use the props.
 ```javascript
  for (var i = 0; i < this.props.invoices.length; i++) {
         rows.push(<InvoiceRow key={i} invoice={this.props.invoices[i]}/>);
