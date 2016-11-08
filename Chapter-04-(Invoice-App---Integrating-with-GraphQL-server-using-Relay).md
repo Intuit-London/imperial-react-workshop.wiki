@@ -32,7 +32,7 @@ module.exports = getbabelRelayPlugin(schema.data);
 ```
 
 ## Convert existing React Components to Relay Components
-1. Enhance `InvocieRow` component as below 
+1. Enhance `InvoiceRow` component as below 
 ```javascript
 export default Relay.createContainer(InvoiceRow, {
   fragments: {
@@ -76,7 +76,7 @@ export default  Relay.createContainer(InvoiceApp, {
 });
 ```
 
-## Create InvoiceAppRenderer using `Relay.Renderer`
+## Create InvoiceAppRenderer using `Relay.Renderer`in app folder
 
 1. Use `Relay.Renderer` to create our `InvoiceAppRenderer.js`
 ```javascript
