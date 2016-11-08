@@ -25,8 +25,9 @@
 
 </div>
 ```
-1. Create React Component as follows
+1. Create React Component inside a script tag as follows
 ```javascript
+    <script>
       var ExampleApplication = React.createClass({
         render: function() {
           var elapsed = Math.round(this.props.elapsed  / 100);
@@ -46,6 +47,7 @@
           document.getElementById('container')
         );
       }, 100);
+   </script>
 ```
 1. Lets initialize this project with npm to help us install a `node` server. Run the command `npm init` in terminal under `chapter01`
    (accept all defaults)
