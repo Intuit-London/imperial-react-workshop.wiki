@@ -38,7 +38,7 @@ module.exports = {
      },
      plugins: [
         new HtmlWebpackPlugin({
-          title: 'Chapter04',
+          title: 'Chapter03',
           template: 'src/index.html'
         })
     ]
