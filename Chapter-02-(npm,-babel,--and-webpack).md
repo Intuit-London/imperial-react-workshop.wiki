@@ -132,7 +132,7 @@ plugins: [
 
 ***
 ## npm commands
-1. Open package.json and add the following entries in the `script` section
+1. Open package.json and replace the existing `script` section with the below content.
 ```json
 "scripts": {
     "build": "node_modules/.bin/webpack",
