@@ -227,6 +227,7 @@ ReactDOM.render(
 );
 ``` 
 ## Run the project
+```
 1. Open package.json and replace the existing script section with the below content. 
 ```json
 
@@ -235,12 +236,11 @@ ReactDOM.render(
     "build": "node_modules/.bin/webpack",
     "test": "echo \"Error: no test specified\" && exit 1"
   }
+```
 
-
-
-2. Run `npm install` 
-3. Run `npm run dev`  
-4. Open url `http://localhost:8000/index.html` and to see it working.
+1. Run `npm install` 
+1. Run `npm run dev`  
+1. Open url `http://localhost:8000/index.html` to see it working.
 ```
 ## Enhance InvoiceSummary
 1. Enhance Invoice Summary Component to show a Graph.
