@@ -1,6 +1,6 @@
 ## Initial SetUp.
 1. Create a new folder say `chapter03` and run the below commands inside this folder.
-1. `npm init`.
+1. `npm init`
 1. `npm install --save react react-dom`
 1. `npm install --save-dev babel-preset-react babel-loader babel-core`
 1. `npm install --save-dev babel-preset-es2015`
