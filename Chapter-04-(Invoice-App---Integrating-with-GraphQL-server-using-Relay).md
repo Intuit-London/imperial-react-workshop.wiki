@@ -143,7 +143,9 @@ import InvoiceAppRenderer from './app/InvoiceAppRenderer';
 ```
 1. Remove dependency on the static json list. (Remove import invoiceList from './data/invoiceList)
 1. Change the InvoiceAppFactory to use InvoiceAppRenderer 
+```javascript 
 var InvoiceAppFactory = React.createFactory(InvoiceAppRenderer);
+```
 1. Build the project and refresh your browser (and ensure that the Graphql server is running at http://localhost:8080)
 
  
