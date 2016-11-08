@@ -64,6 +64,7 @@
 1. Edit the React class `ExampleApplication` script type to text/babel`.
 ```javascript 
 <script type="text/babel">
+```
 ```html
 2. Edit the React class `ExampleApplication` to return the following instead of `React.DOM.p(null, message);`.
 ```html
