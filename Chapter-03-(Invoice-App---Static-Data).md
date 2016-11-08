@@ -236,11 +236,12 @@ ReactDOM.render(
     "test": "echo \"Error: no test specified\" && exit 1"
   }
 
-```
+
 
 2. Run `npm install` 
 3. Run `npm run dev`  
 4. Open url `http://localhost:8000/index.html` and to see it working.
+```
 ## Enhance InvoiceSummary
 1. Enhance Invoice Summary Component to show a Graph.
 ```javascript
