@@ -1,1 +1,1 @@
-Welcome to the imperial-react-workshop wiki!
+![Team Picture](https://github.com/Intuit-London/workshop-solution/blob/master/temp/summary.png)
