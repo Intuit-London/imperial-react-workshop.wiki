@@ -178,5 +178,93 @@ var InvoiceAppFactory = React.createFactory(InvoiceAppRenderer);
 1. npm run dev
 1. Refresh your browser (http://localhost:8080) Ensure that the Graphql server is running at http://localhost:8080
 
+## Creation of Invoice
+1. Mutation for Create Invoice
+```javascript
+import Relay from "react-relay";
+
+export default class CreateInvoiceMutation extends Relay.Mutation {
+
+    getMutation() {
+        return Relay.QL `mutation createInvoice{createInvoice}`;
+    }
+
+    getVariables() {
+        let data = {
+          invoice: this.props
+        };
+        data.invoice.user = {"id" : "L1VzZXI6dXNlci0x"};
+        return data;
+    }
+
+    getFatQuery() {
+        return Relay.QL `
+          fragment on User {
+            invoices {
+              number
+            }
+          }
+          `;
+    }
+
+    getConfigs() {
+        return [
+              {
+                type: "REQUIRED_CHILDREN",
+                children: [Relay.QL `
+                fragment on CreateInvoicePayload {
+                  invoice {
+                    user {
+                      id
+                    },
+                    number,
+                    totalAmount
+                  }
+                }
+              `]
+            }
+            //Need to fix the below query for updating client side cache
+            /*,{
+              type: "RANGE_ADD",
+              parentName: "invoice",
+              parentID: "L1VzZXI6dXNlci0x",
+              connectionName: "invoice",
+              edgeName: "invoice",
+              rangeBehaviors: {
+                  "": "append"
+              }
+            }*/
+
+        ];
+    }
+
+}
+```
+1. Import `CreateInvoiceMutation.js` into `InvoiceCreate` component
+`import CreateInvoiceMutation from '../mutations/CreateInvoiceMutation';`
+
+1. Create function and associate with the button `click`.
+```html
+  <button type="button" className="btn btn-primary" onClick={this.createInvoice.bind(this)}>Save</button> 
+```
+```javascript
+createInvoice = () => {
+      const mutation = new CreateInvoiceMutation({
+        number : this.invoiceNumber.value,
+        creationDate : this.invoiceDate.value,
+        paid : this.invoicePaid.checked,
+        customer : {
+          businessName: this.customername.value,
+          id: "12431"
+        },
+        totalAmount: this.invoiceAmount.value
+      });
+      Relay.Store.commitUpdate(mutation, {onFailure: function() {
+        alert('invoice creation failed');
+      }, onSuccess: function() {
+        alert('invoice created');
+      }});
+  }
+```
  
 
