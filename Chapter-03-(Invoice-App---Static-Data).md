@@ -1,13 +1,23 @@
 ## Initial SetUp.
-1. Create a new folder say `chapter03` and run the below commands inside this folder.
+1. Create a new folder say `chapter03`
 1. `npm init`
-1. `npm install --save react react-dom`
-1. `npm install --save-dev babel-preset-react babel-loader babel-core`
-1. `npm install --save-dev babel-preset-es2015`
-1. `npm install --save-dev webpack`
-1. `npm install --save-dev webpack-dev-server`
-1. `npm install --save-dev html-webpack-plugin`
-1. `npm install --save-dev html-loader`
+1.  Add the below dependencies inside the package.json file
+```javascript
+  "dependencies": {
+    "react": "^15.3.2",
+    "react-dom": "^15.3.2"
+  },
+  "devDependencies": {
+    "babel-core": "^6.18.2",
+    "babel-loader": "^6.2.7",
+    "babel-preset-es2015": "^6.18.0",
+    "babel-preset-react": "^6.16.0"
+    "html-loader": "^0.4.4",
+    "html-webpack-plugin": "^2.24.1",
+    "webpack": "^1.13.3",
+    "webpack-dev-server": "^1.16.2"
+  }
+```
 1. Create `webpack.config.js` under the folder `chapter03` with the below contents
 ```javascript
 var webpack = require('webpack');
