@@ -219,7 +219,7 @@ export default InvoiceApp;
 ```javascript
 import React from 'react';
 import ReactDOM from 'react-dom';
-import InvoiceApp from '../app/InvoiceApp';
+import InvoiceApp from './app/InvoiceApp';
 var InvoiceAppFactory = React.createFactory(InvoiceApp);
 
 ReactDOM.render(
