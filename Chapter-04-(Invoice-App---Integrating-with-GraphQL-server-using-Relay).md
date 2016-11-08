@@ -69,6 +69,10 @@ export default Relay.createContainer(InvoiceList, {
 ```javascript
 import Relay from "react-relay";
 ```
+1. Enhance `InvoiceCreate` component as below
+```javascript
+import Relay from "react-relay";
+```
 1. Enhance `InvoiceApp` component as below 
 ```javascript
 import Relay from "react-relay";
