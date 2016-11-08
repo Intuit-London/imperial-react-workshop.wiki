@@ -197,7 +197,6 @@ import React, { Component } from 'react';
 import AppHeader from "../components/AppHeader"
 import InvoiceList from '../components/InvoiceList';
 import InvoiceSummary from '../components/InvoiceSummary';
-import InvoiceCreate from '../components/InvoiceCreate';
 import 'bootstrap/dist/css/bootstrap.css';
 
 class InvoiceApp extends Component {
