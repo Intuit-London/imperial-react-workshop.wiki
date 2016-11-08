@@ -148,7 +148,9 @@ import InvoiceAppRenderer from './app/InvoiceAppRenderer';
 ```javascript 
 var InvoiceAppFactory = React.createFactory(InvoiceAppRenderer);
 ```
-1. Build the project and refresh your browser (and ensure that the Graphql server is running at http://localhost:8080)
+1. Build the project (npm run build)
+1. npm run dev
+1. Refresh your browser (http://localhost:8080) Ensure that the Graphql server is running at http://localhost:8080
 
  
 
