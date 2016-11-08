@@ -227,16 +227,20 @@ ReactDOM.render(
 );
 ``` 
 ## Run the project
-1. Add the following commands to the `package.json` file and test in the browser `http://localhost:8000/index.html`
+1. Open package.json and replace the existing script section with the below content. 
 ```json
-...........
+
 "scripts": {
     "dev": "node_modules/.bin/webpack-dev-server --content-base build/ --port 8000",
     "build": "node_modules/.bin/webpack",
     "test": "echo \"Error: no test specified\" && exit 1"
   }
-..........
-``` 
+
+```
+
+2. Run npm install 
+3. Run npm run dev  
+4. Open url http://localhost:8000/index.html and to see it working.
 ## Enhance InvoiceSummary
 1. Enhance Invoice Summary Component to show a Graph.
 ```javascript
