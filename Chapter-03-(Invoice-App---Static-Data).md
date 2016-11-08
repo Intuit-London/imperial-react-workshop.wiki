@@ -376,7 +376,7 @@ return (
         </nav>
 ```
 ## Using JsonLoader
-1. Create invoices.json under `/src/data` as follows
+1. Create InvoiceList.json under `/src/data` as follows
 ```json
     {
   "invoices" : [
@@ -401,7 +401,7 @@ return (
 ```
 1. Lets enhance `index.js` to consume the data from data file and pass it down to components
 ```javascript
-import invoiceList from './data/invoiceList';
+import invoiceList from './data/InvoiceList';
 ```
 ```javascript
 var invoices = invoiceList;
