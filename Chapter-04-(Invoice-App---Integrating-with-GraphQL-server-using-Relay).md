@@ -82,6 +82,15 @@ import Relay from "react-relay";
 import Relay from "react-relay";
 ```
 ```javascript
+return (
+        <div>
+            <AppHeader createInvoice = {this.setCreateInvoice.bind(this)} listInvoice = {this.setListInvoice.bind(this)}/>
+            <InvoiceSummary user={this.props.user}/>
+            {this.state.isCreateInvoice ? <InvoiceCreate/> : <InvoiceList invoices={this.props.user.invoices}/> }
+        </div>
+      );
+```
+```javascript
 export default  Relay.createContainer(InvoiceApp, {
   fragments: {
     user: () => Relay.QL`
