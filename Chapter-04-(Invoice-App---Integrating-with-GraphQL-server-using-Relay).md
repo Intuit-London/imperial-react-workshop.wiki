@@ -37,6 +37,8 @@ module.exports = getbabelRelayPlugin(schema.data);
 1. Enhance `InvoiceRow` component as below 
 ```javascript
 import Relay from "react-relay";
+```
+```javascript
 export default Relay.createContainer(InvoiceRow, {
   fragments: {
     invoice: () => Relay.QL`
@@ -56,6 +58,8 @@ export default Relay.createContainer(InvoiceRow, {
 1. Enhance `InvoiceList` component as below
 ```javascript
 import Relay from "react-relay";
+```
+```javascript
 export default Relay.createContainer(InvoiceList, {
   fragments: {
     invoices: () => Relay.QL`
@@ -76,6 +80,8 @@ import Relay from "react-relay";
 1. Enhance `InvoiceApp` component as below 
 ```javascript
 import Relay from "react-relay";
+```
+```javascript
 export default  Relay.createContainer(InvoiceApp, {
   fragments: {
     user: () => Relay.QL`
