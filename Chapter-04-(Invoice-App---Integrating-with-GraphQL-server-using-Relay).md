@@ -3,9 +3,11 @@
 1. `https://github.com/Intuit-London/imperial-react-workshop/wiki/Chapter-04-(Understanding-GraphQL)`
 
 ## Installing Relay (continuation on the chapter03 project)
+1. npm install --save react-relay
 1. npm install --save-dev babel-relay-plugin
 1. npm install --save-dev babel-preset-stage-0
 1. npm install --save-dev babel-plugin-transform-class-properties
+
 
 ## Setting up Babel-Relay plugin
 1. Download `schema.json` from Graphql server and copy it to `build-utils/schema.json`
