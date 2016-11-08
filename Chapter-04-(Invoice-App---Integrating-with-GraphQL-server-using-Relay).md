@@ -223,18 +223,7 @@ export default class CreateInvoiceMutation extends Relay.Mutation {
                 }
               `]
             }
-            //Need to fix the below query for updating client side cache
-            /*,{
-              type: "RANGE_ADD",
-              parentName: "invoice",
-              parentID: "L1VzZXI6dXNlci0x",
-              connectionName: "invoice",
-              edgeName: "invoice",
-              rangeBehaviors: {
-                  "": "append"
-              }
-            }*/
-
+            
         ];
     }
 
