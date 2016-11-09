@@ -4,7 +4,7 @@
 1. http://buildwithreact.com/tutorial/jsx
 1. https://www.npmjs.com/
 1. http://babeljs.io/
-1. es6-features.org
+1. http://es6-features.org/
 1. https://webpack.github.io/
 1. http://webpack.github.io/docs/using-loaders.html
 1. http://webpack.github.io/docs/using-plugins.html
